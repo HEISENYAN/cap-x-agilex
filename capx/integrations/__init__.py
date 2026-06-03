@@ -14,6 +14,7 @@ from .franka.handover_reduced import FrankaHandoverApiReduced
 from .franka.handover_reduced_exampleless import FrankaHandoverApiReducedExampleless
 from .franka.two_arm_lift import FrankaTwoArmLiftApi
 from .franka.two_arm_lift_privileged import FrankaTwoArmLiftPrivilegedApi
+from .agilex.control import AgilexControlApi
 try:
     from .franka.libero import FrankaLiberoApi
     from .franka.libero_privileged import FrankaLiberoPrivilegedApi
@@ -115,6 +116,7 @@ register_api(
 
 register_api("FrankaRealReducedSkillLibraryControlApi", lambda env: FrankaControlApiReducedSkillLibrary(env, tcp_offset=[0.0, 0.0, -0.157], real = True))
 register_api("FrankaRealControlApi", lambda env: FrankaControlApi(env, tcp_offset=[0.0, 0.0, -0.157], real = True))
+register_api("AgilexControlApi", AgilexControlApi)
 
 try:
     from .r1pro.control import R1ProControlApi

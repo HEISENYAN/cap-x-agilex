@@ -1,0 +1,30 @@
+# Usage: uv run capx/envs/launch.py --config-path env_configs/agilex/agilex_real.yaml
+
+env:
+  _target_: capx.envs.tasks.franka.franka_pick_place.FrankaPickPlaceCodeEnv
+  cfg:
+    _target_: capx.envs.tasks.base.CodeExecEnvConfig
+    low_level:
+      _target_: capx.envs.simulators.agilex_real.AgilexRealLowLevel
+      host: 0.0.0.0
+      port: 9010
+      start_server: true
+      wait_for_observation: true
+    privileged: false
+    apis:
+      - AgilexControlApi
+    task_only_prompt: "Control the Agilex dual-arm robot to complete the requested task."
+    prompt: |
+      You are controlling an Agilex dual-arm robot with the APIs described below.
+      The robot has two arms. arm0 is the left arm and arm1 is the right arm.
+      Each arm has six joint dimensions plus one gripper command.
+      The robot provides three RGB-D cameras: main, left_wrist, and right_wrist.
+      Write ONLY executable Python code. Do not write code fences.
+
+record_video: true
+output_dir: ./outputs/agilex_real
+debug: true
+web_ui: true
+
+trials: 1
+num_workers: 1

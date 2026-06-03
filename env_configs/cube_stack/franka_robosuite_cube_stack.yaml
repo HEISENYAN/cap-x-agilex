@@ -15,6 +15,8 @@ api_servers:
     device: cuda
     port: 8114
     host: 127.0.0.1
+    checkpoint_path: /project/peilab/yanzhengyang/hf-cache/huggingface/hub/sam3/sam3.pt
+    load_from_hf: false
 
   - _target_: capx.serving.launch_contact_graspnet_server.main
     port: 8115
@@ -30,4 +32,4 @@ record_video: true
 output_dir: ./outputs/franka_robosuite_cube_stack_main_use_server
 
 trials: 100
-num_workers: 12
+num_workers: 1

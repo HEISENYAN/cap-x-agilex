@@ -1,0 +1,2 @@
+export HTTP_PROXY=http://47.236.234.105:443 
+export HTTPS_PROXY=http://47.236.234.105:443

@@ -3,6 +3,7 @@ import base64
 import functools
 import io
 import logging
+import os
 from typing import Any, List, Tuple
 
 import numpy as np
@@ -237,10 +238,16 @@ def main(
     device: str = "cuda",
     port: int = 8114,
     host: str = "127.0.0.1",
+    checkpoint_path: str | None = None,
+    load_from_hf: bool = True,
 ):
     global _MODEL, _PROCESSOR, _DEVICE
 
     _DEVICE = device
+    if checkpoint_path is None:
+        checkpoint_path = os.getenv("SAM3_CHECKPOINT_PATH")
+    if checkpoint_path is not None:
+        load_from_hf = False
 
     # Setup torch settings for Ampere+ GPUs as recommended
     if torch.cuda.is_available():
@@ -256,8 +263,11 @@ def main(
 
     logger.info("Loading SAM3 model...")
     try:
-        # Assuming build_sam3_image_model loads default checkpoint
-        _MODEL = build_sam3_image_model(enable_inst_interactivity=True)
+        _MODEL = build_sam3_image_model(
+            checkpoint_path=checkpoint_path,
+            load_from_HF=load_from_hf,
+            enable_inst_interactivity=True,
+        )
     except Exception as e:
         logger.error(f"Error building SAM3 model: {e}")
         raise
